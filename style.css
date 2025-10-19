@@ -1,0 +1,233 @@
+﻿/* ===============================
+   GLOBAL BASE STYLES
+==================================*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: url("turtle-bg.jpg") no-repeat center center fixed;
+    background-size: cover;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* ===============================
+   NAVIGATION BAR (right vertical)
+==================================*/
+.navbar {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 10px;
+    padding: 12px;
+    z-index: 1000;
+}
+
+    .navbar ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .navbar li {
+        margin: 10px 0;
+    }
+
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        display: block;
+        transition: color 0.3s ease;
+    }
+
+        .navbar a:hover {
+            color: #00ffc3;
+        }
+
+/* ===============================
+   FORM CONTAINER (Part 1)
+==================================*/
+.mail-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding-top: 40px;
+}
+
+.mail-wrapper {
+    position: relative;
+    width: 320px;
+    height: 260px;
+    cursor: pointer;
+}
+
+.mail {
+    position: absolute;
+    width: 100%;
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+    .mail.open {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+.mail-wrapper:hover .mail.closed {
+    opacity: 0;
+}
+
+.mail-wrapper:hover .mail.open {
+    opacity: 1;
+    transform: scale(1.6) translateY(-40%);
+}
+
+/* ===== Contact Form Animation ===== */
+.contact-form {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    width: 85%;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.mail-wrapper:hover .contact-form {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* ===== Contact Form Text ===== */
+.contact-form h2 {
+    text-align: center;
+    color: #00796b;
+    margin-bottom: 10px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 15px;
+    width: 100%;
+    padding: 10px;
+    background: #00bcd4;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+    button:hover {
+        background: #0097a7;
+    }
+
+/* ===============================
+   BOOTSTRAP FORM (Part 2)
+==================================*/
+.bootstrap-container {
+    max-width: 700px;
+    margin: 100px auto;
+    background: rgba(255, 255, 255, 0.92);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+}
+
+    .bootstrap-container h2 {
+        text-align: center;
+        color: #00695c;
+        margin-bottom: 25px;
+    }
+
+/* Bootstrap custom overrides */
+.form-control:focus {
+    border-color: #00bcd4;
+    box-shadow: 0 0 5px rgba(0, 188, 212, 0.5);
+}
+
+/* ===============================
+   REGISTRATION FORM (Part 3)
+==================================*/
+.registration-container {
+    max-width: 800px;
+    margin: 100px auto;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+}
+
+    .registration-container h2 {
+        text-align: center;
+        color: #004d40;
+        margin-bottom: 25px;
+    }
+
+.form-check-label {
+    font-weight: normal;
+}
+
+select {
+    background-color: #fff;
+}
+
+/* ===============================
+   FOOTER (optional)
+==================================*/
+footer {
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 0;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* ===============================
+   MEDIA QUERIES
+==================================*/
+@media (max-width: 600px) {
+    .navbar {
+        position: static;
+        text-align: center;
+        border-radius: 0;
+    }
+
+    .mail-wrapper {
+        width: 260px;
+        height: 220px;
+    }
+
+    .bootstrap-container,
+    .registration-container {
+        margin: 60px 20px;
+    }
+}
